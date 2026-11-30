@@ -16,7 +16,7 @@ app.use(express.static(publicDir));
 
 const requestSchema = z.object({
   childAge: z.coerce.number().int().min(4, "Возраст ребёнка — от 4 лет.").max(12, "Возраст ребёнка — до 12 лет."),
-  district: z.string().min(2, "Укажите район или школу."),
+  district: z.string().trim().min(2, "Укажите район или школу."),
   convenientTime: z.string().trim().min(2, "Укажите удобные дни или время."),
   contactMethod: z.enum(["Телефон", "Telegram", "Электронная почта"]),
   contact: z.string().trim().min(3, "Укажите контакт для ответа."),
@@ -27,7 +27,17 @@ const requestSchema = z.object({
 app.post("/api/requests", (req, res) => {
   const parsed = requestSchema.safeParse(req.body);
   if (!parsed.success) {
-    const errors = parsed.error.issues.map((issue) => issue.message);
+    const labels: Record<string, string> = {
+      childAge: "Выберите возраст ребёнка от 4 до 12 лет.",
+      district: "Укажите район или школу.",
+      convenientTime: "Укажите удобные дни или время.",
+      contactMethod: "Выберите способ связи.",
+      contact: "Укажите контакт для ответа.",
+    };
+    const errors = parsed.error.issues.map((issue) => {
+      const field = String(issue.path[0] ?? "");
+      return labels[field] ?? "Проверьте заполнение формы.";
+    });
     return res.status(400).json({ message: errors[0] ?? "Проверьте заполнение формы.", errors });
   }
 

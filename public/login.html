@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход — Рядом</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar wrap"><a class="brand" href="/"><span class="brand-mark">р</span> рядом</a><a class="topnote" href="/">На главную</a></header>
+    <main class="login-wrap">
+      <form class="form-card login-card" id="login-form">
+        <span class="eyebrow">Личный доступ к заявкам</span>
+        <h1>Войти в «Рядом»</h1>
+        <p>Введите учебную почту и пароль, выданные для вашей роли.</p>
+        <label>Электронная почта<input name="email" type="email" autocomplete="username" required placeholder="name@example.com" /></label>
+        <label>Пароль<input name="password" type="password" autocomplete="current-password" required placeholder="Ваш пароль" /></label>
+        <p class="form-message" id="login-message" role="status" aria-live="polite"></p>
+        <button class="button button-submit" type="submit">Войти <span aria-hidden="true">→</span></button>
+        <p class="form-footnote">Регистрация отключена. Доступ выдаётся только учебным аккаунтам.</p>
+      </form>
+    </main>
+    <script src="/login.js" defer></script>
+  </body>
+</html>

@@ -1,6 +1,17 @@
 const form = document.querySelector("#request-form");
 const message = document.querySelector("#form-message");
 const submitButton = form.querySelector("button[type=submit]");
+fetch("/api/me")
+  .then(async (response) => {
+    if (!response.ok) return;
+    const data = await response.json();
+    const link = document.querySelector("#account-link");
+    if (link) {
+      link.href = data.user.role === "staff" ? "/staff/requests" : "/my-requests";
+      link.textContent = data.user.role === "staff" ? "Входящие заявки" : "Мои заявки";
+    }
+  })
+  .catch(() => {});
 
 function showMessage(text, kind) {
   message.textContent = text;
@@ -24,7 +35,15 @@ form.addEventListener("submit", async (event) => {
     });
     const data = await response.json();
     if (!response.ok) {
-      showMessage(data.message || "Проверьте заполнение формы.", "error");
+      if (response.status === 401) {
+        showMessage("Чтобы отправить заявку, войдите как родитель. ", "error");
+        const link = document.createElement("a");
+        link.href = "/login.html?next=%2F#request";
+        link.textContent = "Войти";
+        message.append(link);
+      } else {
+        showMessage(data.message || "Проверьте заполнение формы.", "error");
+      }
       return;
     }
     form.reset();

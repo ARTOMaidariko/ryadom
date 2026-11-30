@@ -1,4 +1,4 @@
-import { initializeRequestsTable } from "./db.js";
+import { migrateAuthAndRequests } from "./migrate-auth.js";
 
-initializeRequestsTable();
-console.log("SQLite database is ready.");
+await migrateAuthAndRequests();
+console.log("SQLite database and Better Auth tables are ready.");

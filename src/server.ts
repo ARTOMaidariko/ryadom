@@ -92,15 +92,22 @@ app.get("/api/requests/me", requireRole("parent"), (req, res) => {
   return res.json({ requests });
 });
 
-app.get("/api/requests/inbox", requireRole("staff"), (_req, res) => {
+app.get("/api/requests/inbox", requireRole("staff"), (req, res) => {
+  const parsedPage = z.coerce.number().int().min(1).max(1_000_000).safeParse(req.query.page ?? "1");
+  if (!parsedPage.success) return res.status(400).json({ message: "Номер страницы должен быть положительным числом." });
+  const page = parsedPage.data;
+  const pageSize = 10;
+  const totalCount = (db.prepare("SELECT COUNT(*) AS count FROM requests").get() as { count: number }).count;
+  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
   const requests = db.prepare(`
     SELECT r.id, r.child_age AS childAge, r.district, r.convenient_time AS convenientTime,
       r.contact_method AS contactMethod, r.contact, r.direction, r.budget,
       r.created_at AS createdAt, u.name AS ownerName, u.email AS ownerEmail
     FROM requests r LEFT JOIN user u ON u.id = r.owner_id
     ORDER BY r.created_at DESC, r.id DESC
-  `).all();
-  return res.json({ requests });
+    LIMIT ? OFFSET ?
+  `).all(pageSize, (page - 1) * pageSize);
+  return res.json({ requests, page, pageSize, totalCount, totalPages });
 });
 
 app.get("/my-requests", async (req, res, next) => {

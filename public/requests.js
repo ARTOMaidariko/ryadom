@@ -26,27 +26,59 @@ function cardFor(request) {
   return card;
 }
 
-fetch(apiUrl, { credentials: "same-origin" }).then(async (response) => {
-  if (!response.ok) throw new Error("Не удалось загрузить заявки. Проверьте, что вы вошли под нужной ролью.");
-  const data = await response.json();
-  const requests = data.requests ?? [];
-  list.replaceChildren();
-  if (!requests.length) {
-    const empty = document.createElement("p");
-    empty.className = "empty-state";
-    empty.textContent = "Пока заявок нет.";
-    list.append(empty);
-    return;
-  }
-  for (const request of requests) list.append(cardFor(request));
-}).catch((error) => {
-  const empty = document.createElement("p");
-  empty.className = "empty-state error-state";
-  empty.textContent = error.message;
-  list.replaceChildren(empty);
-});
+function renderPagination({ page, totalPages, totalCount }) {
+  const nav = document.querySelector("#pagination");
+  if (!nav) return;
+  nav.replaceChildren();
+  const previous = document.createElement("button");
+  previous.className = "page-button";
+  previous.type = "button";
+  previous.textContent = "← Назад";
+  previous.disabled = page <= 1;
+  previous.addEventListener("click", () => loadRequests(page - 1));
 
-document.querySelector("#sign-out").addEventListener("click", async () => {
+  const info = document.createElement("span");
+  info.className = "page-info";
+  info.textContent = `Страница ${page} из ${totalPages} · Всего заявок: ${totalCount}`;
+
+  const next = document.createElement("button");
+  next.className = "page-button";
+  next.type = "button";
+  next.textContent = "Дальше →";
+  next.disabled = page >= totalPages;
+  next.addEventListener("click", () => loadRequests(page + 1));
+  nav.append(previous, info, next);
+}
+
+async function loadRequests(page = 1) {
+  try {
+    const url = pageType === "staff" ? `${apiUrl}?page=${page}` : apiUrl;
+    const response = await fetch(url, { credentials: "same-origin" });
+    if (!response.ok) throw new Error("Не удалось загрузить заявки. Проверьте, что вы вошли под нужной ролью.");
+    const data = await response.json();
+    const requests = data.requests ?? [];
+    list.replaceChildren();
+    if (!requests.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = "Пока заявок нет.";
+      list.append(empty);
+    } else {
+      for (const request of requests) list.append(cardFor(request));
+    }
+    if (pageType === "staff") renderPagination(data);
+  } catch (error) {
+    const empty = document.createElement("p");
+    empty.className = "empty-state error-state";
+    empty.textContent = error.message;
+    list.replaceChildren(empty);
+  }
+}
+
+loadRequests();
+
+const signOut = document.querySelector("#sign-out");
+if (signOut) signOut.addEventListener("click", async () => {
   await fetch("/api/auth/sign-out", { method: "POST", credentials: "same-origin" });
   window.location.assign("/login.html");
 });

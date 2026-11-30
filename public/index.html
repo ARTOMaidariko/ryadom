@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="description" content="Ручной подбор детских кружков в Москве с учётом района, расписания и стоимости." />
+    <title>Рядом — кружки, до которых удобно добираться</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar wrap">
+      <a class="brand" href="/" aria-label="Рядом — на главную"><span class="brand-mark">р</span> рядом</a>
+      <span class="topnote">Подбор детских занятий в Москве</span>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="dot"></span> Для родителей детей 4–12 лет</span>
+          <h1>Подберём детские кружки, до которых <em>удобно добираться</em></h1>
+          <p class="hero-lead">Оставьте заявку — мы вручную подберём несколько вариантов в Москве с учётом района, расписания и стоимости.</p>
+          <a class="button button-primary" href="#request">Оставить заявку на подбор <span aria-hidden="true">↗</span></a>
+          <div class="hero-proof"><span class="proof-icon">✓</span><span>Несколько вариантов, собранных под ваш запрос</span></div>
+        </div>
+        <div class="hero-art" aria-label="Иллюстрация удобного маршрута к занятиям">
+          <div class="art-label label-top"><span class="mini-dot mint"></span> рядом с домом</div>
+          <svg class="route-map" viewBox="0 0 500 440" role="img" aria-label="Маршрут от дома до детского кружка">
+            <path class="street street-a" d="M-18 117 C80 102 77 186 164 178 S266 91 345 129 427 225 526 199" />
+            <path class="street street-b" d="M22 403 C57 310 125 317 161 255 S201 133 287 100 412 88 486 21" />
+            <path class="street street-c" d="M77 -10 C102 68 167 82 198 130 S243 225 316 250 414 263 505 346" />
+            <path class="street street-d" d="M-10 263 C74 240 105 261 173 302 S286 363 354 335 428 298 516 305" />
+            <path class="route" d="M97 307 C145 290 140 222 204 211 S273 251 320 207 340 129 403 115" />
+            <circle class="map-node" cx="97" cy="307" r="14" />
+            <circle class="map-node map-end" cx="403" cy="115" r="14" />
+            <g class="house" transform="translate(74 282)"><path d="M5 19 23 4l18 15v23H5z"/><path d="M18 42V27h10v15"/></g>
+            <g class="pin" transform="translate(381 80)"><path d="M22 1C10 1 1 10 1 22c0 15 21 39 21 39s21-24 21-39C43 10 34 1 22 1z"/><circle cx="22" cy="22" r="7"/></g>
+            <g class="spark" transform="translate(218 159)"><circle r="31"/><path d="M-8 0h16M0-8v16"/></g>
+          </svg>
+          <div class="art-label label-bottom"><span class="mini-dot coral"></span> кружок для ребёнка</div>
+          <div class="floating-card"><span class="card-icon">↗</span><span><b>Ваш маршрут</b><small>проверим вручную</small></span></div>
+        </div>
+      </section>
+
+      <section class="how wrap" aria-labelledby="how-title">
+        <div class="section-heading"><span class="eyebrow">Как это работает</span><h2 id="how-title">Понятный путь к подходящему занятию</h2></div>
+        <div class="steps">
+          <article class="step"><span class="step-no">01</span><div><h3>Расскажите о запросе</h3><p>Возраст, район и удобное время помогут понять, что искать.</p></div></article>
+          <article class="step"><span class="step-no">02</span><div><h3>Мы подберём варианты</h3><p>Команда вручную уточнит расписание и стоимость у организаторов.</p></div></article>
+          <article class="step"><span class="step-no">03</span><div><h3>Вы сравните их спокойно</h3><p>Расскажем о цене и дороге от удобной вам точки.</p></div></article>
+        </div>
+      </section>
+
+      <section class="request-section" id="request">
+        <div class="request-grid wrap">
+          <div class="request-intro"><span class="eyebrow">Первый шаг — за вами</span><h2>Подберём занятия, которые впишутся в вашу жизнь</h2><p>Оставьте контакты и несколько деталей. Мы свяжемся с вами и вручную подготовим несколько вариантов.</p><div class="privacy-note"><span aria-hidden="true">✳</span><span>Никакой оплаты на сайте. Сначала разберёмся в вашем запросе.</span></div></div>
+          <form class="form-card" id="request-form" novalidate>
+            <div class="form-heading"><div><span class="eyebrow">Заявка на подбор</span><h3>Расскажите, что ищете</h3></div><span class="form-step">2 минуты</span></div>
+            <div class="form-row">
+              <label>Возраст ребёнка <span class="required">*</span><select name="childAge" required><option value="">Выберите возраст</option><option value="4">4 года</option><option value="5">5 лет</option><option value="6">6 лет</option><option value="7">7 лет</option><option value="8">8 лет</option><option value="9">9 лет</option><option value="10">10 лет</option><option value="11">11 лет</option><option value="12">12 лет</option></select></label>
+              <label>Район или школа <span class="required">*</span><input name="district" required minlength="2" placeholder="Например, Митино или школа № 123" /></label>
+            </div>
+            <label>Когда удобно заниматься? <span class="required">*</span><input name="convenientTime" required placeholder="Например, будни после 17:00" /></label>
+            <div class="form-row">
+              <label>Что интересно ребёнку?<span class="optional">необязательно</span><input name="direction" placeholder="Танцы, робототехника…" /></label>
+              <label>Бюджет на занятия<span class="optional">необязательно</span><input name="budget" placeholder="Например, до 5 000 ₽ в месяц" /></label>
+            </div>
+            <fieldset class="contact-field"><legend>Как с вами связаться? <span class="required">*</span></legend><div class="contact-options"><label><input type="radio" name="contactMethod" value="Телефон" checked /><span>Телефон</span></label><label><input type="radio" name="contactMethod" value="Telegram" /><span>Telegram</span></label><label><input type="radio" name="contactMethod" value="Электронная почта" /><span>Почта</span></label></div></fieldset>
+            <label>Контакт для ответа <span class="required">*</span><input name="contact" required placeholder="Телефон, @username или email" /></label>
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            <button class="button button-submit" type="submit">Отправить заявку <span aria-hidden="true">→</span></button>
+            <p class="form-footnote">Нажимая кнопку, вы соглашаетесь на связь по указанному контакту.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap"><a class="brand" href="/"><span class="brand-mark">р</span> рядом</a><span>Подбор детских кружков в Москве</span><span>© 2026 «Рядом» · Учебный прототип</span></footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

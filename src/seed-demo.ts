@@ -10,11 +10,17 @@ const demoUsers = [
 ];
 
 for (const user of demoUsers) {
-  const existing = db.prepare("SELECT id FROM user WHERE email = ?").get(user.email);
+  const existing = db.prepare("SELECT id FROM user WHERE email = ?").get(user.email) as { id: string } | undefined;
   if (existing) {
+    db.prepare("UPDATE user SET role = ? WHERE id = ?").run(user.role, existing.id);
     console.log(`Учетная запись уже есть: ${user.email}`);
     continue;
   }
-  await auth.api.signUpEmail({ body: user });
+  const created = await auth.api.signUpEmail({
+    body: { name: user.name, email: user.email, password: user.password },
+  });
+  // Поле role не принимается из публичного API: назначение роли выполняется
+  // только доверенной seed-командой после создания пользователя Better Auth.
+  db.prepare("UPDATE user SET role = ? WHERE id = ?").run(user.role, created.user.id);
   console.log(`Создана учебная учетная запись: ${user.email}`);
 }

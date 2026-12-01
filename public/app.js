@@ -5,6 +5,11 @@ fetch("/api/me")
   .then(async (response) => {
     if (!response.ok) return;
     const data = await response.json();
+    const authNote = document.querySelector("#request-auth-note");
+    if (authNote && data.user.role === "parent") authNote.hidden = true;
+    if (authNote && data.user.role === "staff") {
+      authNote.textContent = "Вы вошли как сотрудник. Отправить заявку можно только из аккаунта родителя.";
+    }
     const link = document.querySelector("#account-link");
     if (link) {
       link.href = data.user.role === "staff" ? "/staff/requests" : "/my-requests";

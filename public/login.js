@@ -2,7 +2,8 @@ const form = document.querySelector("#login-form");
 const message = document.querySelector("#login-message");
 const params = new URLSearchParams(window.location.search);
 const requestedNext = params.get("next") || "/";
-const next = requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/";
+const allowedNext = new Set(["/my-requests", "/staff/requests"]);
+const next = allowedNext.has(requestedNext) ? requestedNext : null;
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -23,7 +24,9 @@ form.addEventListener("submit", async (event) => {
     }
     const userResponse = await fetch("/api/me", { credentials: "same-origin" });
     const current = await userResponse.json();
-    const destination = current.user?.role === "staff" ? "/staff/requests" : (next === "/" ? "/my-requests" : next);
+    const destination = current.user?.role === "staff"
+      ? "/staff/requests"
+      : (next === "/my-requests" ? next : "/my-requests");
     window.location.assign(destination);
   } catch {
     message.textContent = "Не удалось связаться с сервером. Попробуйте ещё раз.";

@@ -19,7 +19,8 @@ export const auth = betterAuth({
         type: "string",
         required: false,
         defaultValue: "parent",
-        input: true,
+        // Роль меняется только доверенными серверными скриптами, не API пользователя.
+        input: false,
       },
     },
   },

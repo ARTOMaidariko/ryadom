@@ -3,21 +3,26 @@
   "tasks": [
     {
       "label": "Рядом: создать базу",
-      "type": "npm",
-      "script": "db:setup",
+      "type": "shell",
+      "command": "npm.cmd",
+      "args": ["run", "db:setup"],
+      "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },
     {
       "label": "Рядом: создать учебные аккаунты",
-      "type": "npm",
-      "script": "seed:demo",
+      "type": "shell",
+      "command": "npm.cmd",
+      "args": ["run", "seed:demo"],
+      "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },
     {
       "label": "Рядом: запустить приложение",
-      "type": "npm",
-      "script": "dev",
-      "isBackground": true,
+      "type": "shell",
+      "command": "npm.cmd",
+      "args": ["run", "dev"],
+      "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     }
   ]
